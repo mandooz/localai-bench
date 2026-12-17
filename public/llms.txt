@@ -1,0 +1,8 @@
+# LocalAI Bench
+
+> Browser auto-GPU detector and local AI VRAM, KV-cache, tokens/sec, quantization, and Cloud GPU payback simulator synced daily with HuggingFace Hub.
+
+## Core Pages
+- [Auto GPU Detector & Simulator](https://bench.world360hub.com/): Detect local GPU via WebGL/WebGPU and test Llama, Qwen, DeepSeek, Gemma, FLUX, and Wan models.
+- [Local GPU vs Cloud GPU Payback Calculator](https://bench.world360hub.com/cloud-compare): Calculate break-even month vs RunPod & Vast.ai.
+- [Methodology](https://bench.world360hub.com/about): Transparent VRAM and memory-bandwidth decode formulas.
