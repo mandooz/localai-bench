@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/config/site';
+---
+
+<BaseLayout title="Terms of Use" description="Terms of use for LocalAI Bench." canonicalPath="/terms">
+  <section class="hero">
+    <h1>Terms of Use</h1>
+    <p>Last updated: December 2026.</p>
+  </section>
+  <section class="panel">
+    <p>
+      All VRAM, token throughput, and cloud pricing estimates provided by {SITE_CONFIG.name} are engineering approximations
+      for planning purposes. Actual performance depends on driver versions, inference backends (CUDA, Metal, ROCm, Vulkan),
+      quantization formats, and thermal throttling.
+    </p>
+  </section>
+</BaseLayout>

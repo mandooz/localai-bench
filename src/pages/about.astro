@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/config/site';
+---
+
+<BaseLayout
+  title="Methodology & About"
+  description="How LocalAI Bench calculates VRAM footprint, KV cache overhead, memory-bandwidth token speeds, and cloud payback."
+  canonicalPath="/about"
+>
+  <section class="hero">
+    <h1>How LocalAI Bench Calculates VRAM &amp; Speed</h1>
+    <p>Transparent, reproducible hardware math updated daily from official HuggingFace model cards.</p>
+  </section>
+
+  <section class="panel">
+    <h2>1. Total VRAM Formula</h2>
+    <p>
+      For every open-weights model, we compute <code>Total VRAM = Weights + KV Cache + Runtime Overhead</code>.
+      Quantized weights scale by empirical GGUF bytes-per-parameter (0.58 B/param for Q4_K_M, 0.72 for Q5_K_M,
+      1.07 for Q8_0, 2.02 for FP16), plus exact per-token KV cache memory at your chosen context window.
+    </p>
+    <h2>2. Bandwidth-Bound Token Speed</h2>
+    <p>
+      Autoregressive LLM decoding at batch size 1 is primarily memory-bandwidth bound. For Mixture-of-Experts (MoE)
+      models like Qwen 3 30B-A3B, all weights must fit in memory, while decode speed scales with
+      <strong>active parameters</strong> divided into effective GPU memory bandwidth.
+    </p>
+    <h2>3. Zero-Telemetry Browser Hardware Detection</h2>
+    <p>
+      When you click <em>Detect My GPU Now</em>, {SITE_CONFIG.name} reads the local WebGL/WebGPU renderer string
+      strictly inside your browser tab to pre-select a matching GPU profile. Zero hardware fingerprints are sent to any server.
+    </p>
+  </section>
+</BaseLayout>

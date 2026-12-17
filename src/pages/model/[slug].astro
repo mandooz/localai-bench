@@ -1,0 +1,133 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HardwareBenchApp from '@/components/HardwareBenchApp.astro';
+import { SITE_CONFIG } from '@/config/site';
+import {
+  ALL_GPUS,
+  ALL_MODELS,
+  simulateRun,
+  type ModelSpec,
+  type QuantLevel,
+} from '@/lib/bench-engine';
+
+export function getStaticPaths() {
+  return ALL_MODELS.map((model) => ({
+    params: { slug: model.slug },
+    props: { model },
+  }));
+}
+
+interface Props {
+  model: ModelSpec;
+}
+
+const { model } = Astro.props;
+const quants: QuantLevel[] = ['Q4_K_M', 'Q5_K_M', 'Q8_0', 'FP16'];
+const refGpu = ALL_GPUS.find((g) => g.slug === 'rtx-4090-24gb') || ALL_GPUS[0];
+const quantRows = quants.map((q) => ({ q, sim: simulateRun(refGpu, model, q, model.defaultContext, 32) }));
+const minVramQ4 = quantRows[0].sim.totalVramGb;
+const popularGpus = ALL_GPUS.filter((g) =>
+  ['rtx-3060-12gb', 'rtx-3070-8gb', 'rtx-4060-ti-16gb', 'rtx-4090-24gb', 'rtx-5090-32gb', 'mac-m4-pro-48gb'].includes(g.slug)
+);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `How much VRAM does ${model.name} require?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `At Q4_K_M quantization with ${model.defaultContext} context, ${model.name} (${model.paramsB}B parameters) needs approximately ${minVramQ4} GB of total VRAM (including KV cache and runtime overhead). Full FP16 requires ~${quantRows[3].sim.totalVramGb} GB.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `What is the best local command to run ${model.name}?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `You can run ${model.name} locally using ${model.ollamaTag} or directly from HuggingFace repository ${model.hfRepo} under the ${model.license} license.`,
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Can My GPU Run ${model.name}? VRAM, Speed & Quantization Guide`}
+  description={`${model.name} (${model.paramsB}B) requires ~${minVramQ4}GB VRAM at Q4_K_M. Auto-detect your GPU to check tokens/sec, quantization fit, and Cloud GPU costs.`}
+  canonicalPath={`/model/${model.slug}`}
+  jsonLd={faqSchema}
+>
+  <section class="hero">
+    <span class="hero-badge">{model.family} · {model.paramsB}B Params · {model.license}</span>
+    <h1>Can Your GPU Run {model.name}?</h1>
+    <p>{model.summary} <strong>Best for:</strong> {model.bestFor}</p>
+  </section>
+
+  <HardwareBenchApp initialGpuSlug="rtx-4090-24gb" lockedModelSlug={model.slug} />
+
+  <section class="panel">
+    <h2 style="margin-top:0;">{model.name} VRAM Requirements by Quantization</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Quantization</th>
+            <th>Model Weights</th>
+            <th>KV Cache ({model.defaultContext} ctx)</th>
+            <th>Total VRAM Needed</th>
+            <th>Recommended Cloud GPU</th>
+          </tr>
+        </thead>
+        <tbody>
+          {quantRows.map(({ q, sim }) => (
+            <tr>
+              <td><strong>{q}</strong></td>
+              <td>{sim.weightsGb} GB</td>
+              <td>{sim.kvCacheGb} GB</td>
+              <td><strong>{sim.totalVramGb} GB</strong></td>
+              <td>{sim.recommendedCloud.name} (~${sim.recommendedCloud.vastHourlyUsd}/hr)</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0;">Popular GPU Compatibility for {model.name} (Q4_K_M)</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>GPU / Chip</th>
+            <th>VRAM</th>
+            <th>Verdict</th>
+            <th>Est. Speed</th>
+            <th>Tailored Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          {popularGpus.map((gpu) => {
+            const s = simulateRun(gpu, model, 'Q4_K_M', model.defaultContext, 32);
+            return (
+              <tr>
+                <td><a href={`/gpu/${gpu.slug}`}><strong>{gpu.name}</strong></a></td>
+                <td>{gpu.vramGb} GB</td>
+                <td><span class={`badge badge-${s.verdict}`}>{s.verdictLabel}</span></td>
+                <td><strong>{s.speedValue > 0 ? `${s.speedValue} ${s.speedUnit}` : '—'}</strong></td>
+                <td><code>{s.recommendedCommand}</code></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;">
+      Source repository: <a href={`https://huggingface.co/${model.hfRepo}`} target="_blank" rel="noopener noreferrer nofollow">{model.hfRepo}</a> ·
+      Synced {new Date(model.lastSyncedAt).toLocaleDateString('en-US')} · {SITE_CONFIG.name}
+    </p>
+  </section>
+</BaseLayout>

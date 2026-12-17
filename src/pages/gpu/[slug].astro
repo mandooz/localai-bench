@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HardwareBenchApp from '@/components/HardwareBenchApp.astro';
+import { buildAmazonSearchUrl } from '@/config/monetization';
+import { ALL_GPUS, ALL_MODELS, simulateRun, type GpuSpec } from '@/lib/bench-engine';
+
+export function getStaticPaths() {
+  return ALL_GPUS.map((gpu) => ({
+    params: { slug: gpu.slug },
+    props: { gpu },
+  }));
+}
+
+interface Props {
+  gpu: GpuSpec;
+}
+
+const { gpu } = Astro.props;
+const sims = ALL_MODELS.map((m) => ({ m, s: simulateRun(gpu, m, 'Q4_K_M', m.defaultContext, 32) }));
+const fitCount = sims.filter((x) => x.s.fitsFullyInVram).length;
+const bestPicks = sims.filter((x) => x.s.fitsFullyInVram).slice(0, 6);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `What is the largest LLM ${gpu.name} can run locally?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `With ${gpu.vramGb} GB of usable VRAM and ${gpu.bandwidthGbs} GB/s memory bandwidth, ${gpu.name} fits ${fitCount} of our ${ALL_MODELS.length} tracked open-weights models completely in GPU memory at Q4_K_M quantization.`,
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Best Local AI Models for ${gpu.name} (${gpu.vramGb}GB VRAM Guide)`}
+  description={`See which Llama, Qwen, DeepSeek, Gemma, and FLUX models fit on ${gpu.name} (${gpu.vramGb}GB, ${gpu.bandwidthGbs} GB/s) with exact tokens/sec and commands.`}
+  canonicalPath={`/gpu/${gpu.slug}`}
+  jsonLd={faqSchema}
+>
+  <section class="hero">
+    <span class="hero-badge">{gpu.vendor} · {gpu.arch} · {gpu.vramGb}GB VRAM · {gpu.bandwidthGbs} GB/s</span>
+    <h1>Best Local AI Models for {gpu.name}</h1>
+    <p>
+      {gpu.notes} Fits <strong>{fitCount} / {ALL_MODELS.length}</strong> tracked open models completely inside VRAM at Q4_K_M.
+    </p>
+  </section>
+
+  <HardwareBenchApp initialGpuSlug={gpu.slug} />
+
+  <section class="panel">
+    <h2 style="margin-top:0;">Top Full-VRAM Picks for {gpu.name}</h2>
+    <div class="card-grid">
+      {bestPicks.map(({ m, s }) => (
+        <a href={`/model/${m.slug}`} class="card-link">
+          <div style="display:flex; justify-content:space-between; gap:0.5rem;">
+            <strong>{m.name}</strong>
+            <span class={`badge badge-${s.verdict}`}>{s.speedValue} {s.speedUnit}</span>
+          </div>
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">
+            Uses {s.totalVramGb} GB / {gpu.vramGb} GB VRAM · {m.license}
+          </div>
+        </a>
+      ))}
+    </div>
+    <div style="margin-top:1.1rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+      <a href="/cloud-compare" class="btn btn-primary">Compare {gpu.name} vs Cloud GPU Payback →</a>
+      <a href={buildAmazonSearchUrl(gpu.name)} target="_blank" rel="noopener noreferrer nofollow" class="btn">
+        Check {gpu.name} Hardware Pricing ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>

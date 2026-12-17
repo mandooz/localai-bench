@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/config/site';
+---
+
+<BaseLayout title="Privacy Policy" description="Privacy policy for LocalAI Bench." canonicalPath="/privacy-policy">
+  <section class="hero">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: December 2026.</p>
+  </section>
+  <section class="panel">
+    <p>
+      {SITE_CONFIG.name} runs GPU detection and VRAM simulations 100% client-side inside your browser. We do not
+      collect, store, or sell your hardware fingerprints or simulation inputs.
+    </p>
+    <p>
+      If advertising or affiliate partner links are enabled, third-party networks (such as Google AdSense or cloud GPU
+      providers) may use standard cookies in accordance with their respective privacy policies.
+    </p>
+  </section>
+</BaseLayout>

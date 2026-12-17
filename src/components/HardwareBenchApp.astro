@@ -1,0 +1,348 @@
+---
+import { ALL_CLOUD_GPUS, ALL_GPUS, ALL_MODELS } from '@/lib/bench-engine';
+import { MONETIZATION_CONFIG } from '@/config/monetization';
+
+interface Props {
+  initialGpuSlug?: string;
+  lockedModelSlug?: string;
+}
+
+const { initialGpuSlug = 'rtx-3070-8gb', lockedModelSlug = '' } = Astro.props;
+---
+
+<section
+  class="panel"
+  id="bench-root"
+  data-initial-gpu={initialGpuSlug}
+  data-locked-model={lockedModelSlug}
+  data-gpus={JSON.stringify(ALL_GPUS)}
+  data-models={JSON.stringify(ALL_MODELS)}
+  data-cloud={JSON.stringify(ALL_CLOUD_GPUS)}
+  data-runpod-url={MONETIZATION_CONFIG.cloudAffiliates.runpod.url}
+  data-vast-url={MONETIZATION_CONFIG.cloudAffiliates.vastai.url}
+>
+  <div class="detect-banner">
+    <div>
+      <strong style="display:block; font-size:0.98rem;">Browser Auto-Hardware Detector (WebGL + WebGPU)</strong>
+      <span id="detect-status" style="font-size:0.86rem; color:var(--text-muted);">
+        Click to detect your local GPU &amp; RAM right inside your browser (100% private, nothing leaves your device).
+      </span>
+    </div>
+    <button type="button" id="btn-detect-gpu" class="btn btn-primary">Detect My GPU Now</button>
+  </div>
+
+  <div class="controls-grid" style="margin-bottom:1.1rem;">
+    <div class="field">
+      <label for="sel-gpu">Selected GPU / Apple Silicon</label>
+      <select id="sel-gpu" class="select">
+        {ALL_GPUS.map((g) => (
+          <option value={g.slug} selected={g.slug === initialGpuSlug}>
+            {g.name} ({g.vramGb}GB · {g.bandwidthGbs} GB/s)
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sel-ram">System RAM (for CPU Offload)</label>
+      <select id="sel-ram" class="select">
+        <option value="16">16 GB RAM</option>
+        <option value="32" selected>32 GB RAM</option>
+        <option value="64">64 GB RAM</option>
+        <option value="128">128 GB RAM</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sel-quant">Quantization Precision</label>
+      <select id="sel-quant" class="select">
+        <option value="Q4_K_M" selected>Q4_K_M (4-bit — Best Local Balance)</option>
+        <option value="Q5_K_M">Q5_K_M (5-bit — Higher Fidelity)</option>
+        <option value="Q8_0">Q8_0 (8-bit — Near Lossless)</option>
+        <option value="FP16">FP16 / BF16 (Full Precision)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="sel-ctx">Context Window (Tokens)</label>
+      <select id="sel-ctx" class="select">
+        <option value="4096">4K (4,096)</option>
+        <option value="8192" selected>8K (8,192)</option>
+        <option value="16384">16K (16,384)</option>
+        <option value="32768">32K (32,768)</option>
+        <option value="65536">64K (65,536)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="gpu-kpis">
+    <div class="kpi-card">
+      <div class="kpi-label">Usable VRAM</div>
+      <div class="kpi-val" id="kpi-vram">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Memory Bandwidth</div>
+      <div class="kpi-val" id="kpi-bw">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Full-VRAM Compatible Models</div>
+      <div class="kpi-val" id="kpi-fit">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">TDP / Est. Street Price</div>
+      <div class="kpi-val" id="kpi-tdp">—</div>
+    </div>
+  </div>
+
+  {!lockedModelSlug && (
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+      <div class="pill-row" id="cat-pills" style="margin:0;">
+        <button type="button" class="pill active" data-cat="all">All Models</button>
+        <button type="button" class="pill" data-cat="llm">General LLMs</button>
+        <button type="button" class="pill" data-cat="reasoning">Reasoning</button>
+        <button type="button" class="pill" data-cat="coding">Coding</button>
+        <button type="button" class="pill" data-cat="image">Image Gen</button>
+        <button type="button" class="pill" data-cat="video">Video Gen</button>
+      </div>
+      <input id="search-models" type="search" class="input" style="max-width:260px;" placeholder="Filter model name..." />
+    </div>
+  )}
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Total VRAM</th>
+          <th>Verdict</th>
+          <th>Est. Speed</th>
+          <th>1-Click Tailored Command</th>
+          <th>Cloud Alt (2h/day)</th>
+        </tr>
+      </thead>
+      <tbody id="bench-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById('bench-root');
+  if (root) {
+    const gpus = JSON.parse(root.dataset.gpus || '[]');
+    const models = JSON.parse(root.dataset.models || '[]');
+    const clouds = JSON.parse(root.dataset.cloud || '[]');
+    const lockedModelSlug = root.dataset.lockedModel || '';
+    const runpodUrl = root.dataset.runpodUrl || 'https://www.runpod.io/';
+    const vastUrl = root.dataset.vastUrl || 'https://vast.ai/';
+
+    const selGpu = document.getElementById('sel-gpu') as HTMLSelectElement;
+    const selRam = document.getElementById('sel-ram') as HTMLSelectElement;
+    const selQuant = document.getElementById('sel-quant') as HTMLSelectElement;
+    const selCtx = document.getElementById('sel-ctx') as HTMLSelectElement;
+    const searchInput = document.getElementById('search-models') as HTMLInputElement | null;
+    const tbody = document.getElementById('bench-tbody')!;
+    const detectStatus = document.getElementById('detect-status')!;
+
+    const QUANT_BPP: Record<string, number> = { Q4_K_M: 0.58, Q5_K_M: 0.72, Q8_0: 1.07, FP16: 2.02 };
+    let activeCat = 'all';
+
+    function simulate(gpu: any, model: any, quant: string, ctxReq: number, sysRam: number) {
+      const bpp = QUANT_BPP[quant] || 0.58;
+      const weightsGb = Number((model.paramsB * bpp).toFixed(2));
+      const isMedia = model.category === 'image' || model.category === 'video';
+      const ctx = Math.min(ctxReq, model.maxContext);
+      const kvGb = isMedia ? 0 : Number(((ctx * model.kvBytesPerToken) / 1e9).toFixed(2));
+      const overheadGb = model.category === 'video' ? 2.4 : model.category === 'image' ? 1.8 : 0.85;
+      const totalVramGb = Number((weightsGb + kvGb + overheadGb).toFixed(2));
+      const fitsVram = totalVramGb <= gpu.vramGb;
+      const maxPool = gpu.unified ? gpu.vramGb : gpu.vramGb + sysRam * 0.65;
+      const fitsOffload = !fitsVram && totalVramGb <= maxPool;
+
+      let speed = 0;
+      let unit = 'tok/s';
+      if (model.category === 'image') {
+        unit = 'sec/img';
+        const steps = model.slug.includes('schnell') ? 4 : 25;
+        const raw = ((model.paramsB * steps) / Math.max(8, gpu.fp16Tflops)) * (quant === 'FP16' ? 1.35 : 0.85);
+        speed = Number((fitsVram ? Math.max(1.8, raw) : Math.max(8, raw * 2.9)).toFixed(1));
+      } else if (model.category === 'video') {
+        unit = 'sec/clip';
+        const raw = ((model.paramsB * 48) / Math.max(12, gpu.fp16Tflops)) * (quant === 'FP16' ? 1.45 : 0.95);
+        speed = Number((fitsVram ? Math.max(22, raw * 4) : Math.max(95, raw * 12)).toFixed(0));
+      } else {
+        const activeGb = Math.max(0.5, model.activeParamsB * bpp);
+        const eff = gpu.vendor === 'Apple' ? 0.76 : 0.72;
+        const pure = (gpu.bandwidthGbs * eff) / activeGb;
+        if (fitsVram) {
+          speed = Number(Math.min(260, Math.max(2, pure)).toFixed(1));
+        } else if (fitsOffload) {
+          const frac = Math.max(0.1, (gpu.vramGb - overheadGb) / Math.max(1, weightsGb));
+          const hybridBw = gpu.bandwidthGbs * frac + 42 * (1 - frac);
+          speed = Number(Math.max(0.8, ((hybridBw * 0.35) / activeGb) * (0.35 + frac * 0.65)).toFixed(1));
+        }
+      }
+
+      let verdict = 'oom';
+      let label = 'OOM — Cloud GPU';
+      if (fitsVram) {
+        if (isMedia) {
+          verdict = speed <= (model.category === 'video' ? 120 : 12) ? 'blazing' : 'smooth';
+          label = verdict === 'blazing' ? 'Blazing Fit' : 'Smooth VRAM Fit';
+        } else if (speed >= 40) {
+          verdict = 'blazing';
+          label = 'Blazing Fast';
+        } else if (speed >= 16) {
+          verdict = 'smooth';
+          label = 'Runs Smoothly';
+        } else {
+          verdict = 'tight';
+          label = 'Bandwidth Bound';
+        }
+      } else if (fitsOffload) {
+        verdict = 'tight';
+        label = 'RAM Offload';
+      }
+
+      let cmd = '';
+      if (model.category === 'image') {
+        const flag = gpu.vramGb <= 10 ? '--lowvram --fp8_e4m3fn-unet' : gpu.vramGb <= 16 ? '--medvram' : '--highvram';
+        cmd = `python main.py ${flag}`;
+      } else if (model.category === 'video') {
+        const p = gpu.vramGb <= 10 ? '4 --quantization int8' : gpu.vramGb <= 16 ? '3 --quantization int8' : '1';
+        cmd = `python wgp.py --profile ${p}`;
+      } else if (fitsVram) {
+        cmd = `ollama run ${model.ollamaTag}`;
+      } else if (fitsOffload) {
+        const ngl = Math.max(4, Math.min(80, Math.floor((gpu.vramGb / totalVramGb) * 40)));
+        cmd = `llama-cli -hf ${model.hfRepo} -ngl ${ngl} -c ${ctx}`;
+      } else {
+        cmd = `Cloud GPU needed (${totalVramGb}GB VRAM)`;
+      }
+
+      const cloud = clouds.find((c: any) => c.vramGb >= totalVramGb) || clouds[clouds.length - 1];
+      const monthlyUsd = Math.round(cloud.vastHourlyUsd * 2 * 30);
+      return { totalVramGb, weightsGb, kvGb, verdict, label, speed, unit, cmd, cloud, monthlyUsd, fitsVram };
+    }
+
+    function render() {
+      const gpu = gpus.find((g: any) => g.slug === selGpu.value) || gpus[0];
+      const sysRam = Number(selRam.value || 32);
+      const quant = selQuant.value || 'Q4_K_M';
+      const ctx = Number(selCtx.value || 8192);
+      const q = (searchInput?.value || '').trim().toLowerCase();
+
+      const allSims = models.map((m: any) => ({ m, s: simulate(gpu, m, quant, ctx, sysRam) }));
+      const fullFitCount = allSims.filter((x: any) => x.s.fitsVram).length;
+
+      document.getElementById('kpi-vram')!.textContent = `${gpu.vramGb} GB${gpu.unified ? ' Unified' : ''}`;
+      document.getElementById('kpi-bw')!.textContent = `${gpu.bandwidthGbs} GB/s`;
+      document.getElementById('kpi-fit')!.textContent = `${fullFitCount} / ${models.length}`;
+      document.getElementById('kpi-tdp')!.textContent = `${gpu.tdpWatts}W · $${gpu.streetPriceUsd}`;
+
+      const filtered = allSims.filter(({ m }: any) => {
+        if (lockedModelSlug) return m.slug === lockedModelSlug;
+        if (activeCat !== 'all' && m.category !== activeCat) return false;
+        if (q && !`${m.name} ${m.family} ${m.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      tbody.innerHTML = filtered
+        .map(({ m, s }: any) => {
+          const speedStr = s.speed > 0 ? `${s.speed} ${s.unit}` : '—';
+          const cloudHref = s.verdict === 'oom' ? runpodUrl : vastUrl;
+          return `
+            <tr>
+              <td>
+                <a href="/model/${m.slug}" style="font-weight:700; color:var(--text);">${m.name}</a>
+                <div style="font-size:0.76rem; color:var(--text-muted);">${m.paramsB}B params · ${m.license}</div>
+              </td>
+              <td>
+                <strong>${s.totalVramGb} GB</strong>
+                <div style="font-size:0.74rem; color:var(--text-muted);">${s.weightsGb}GB w + ${s.kvGb}GB KV</div>
+              </td>
+              <td><span class="badge badge-${s.verdict}">${s.label}</span></td>
+              <td><strong>${speedStr}</strong></td>
+              <td>
+                <div class="cmd-box">
+                  <code title="${s.cmd}">${s.cmd}</code>
+                  <button type="button" class="btn btn-sm copy-cmd" data-cmd="${s.cmd.replace(/"/g, '&quot;')}">Copy</button>
+                </div>
+              </td>
+              <td>
+                <a href="${cloudHref}" target="_blank" rel="noopener noreferrer nofollow" style="font-weight:700;">
+                  ~$${s.monthlyUsd}/mo
+                </a>
+                <div style="font-size:0.74rem; color:var(--text-muted);">${s.cloud.name}</div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      tbody.querySelectorAll<HTMLButtonElement>('.copy-cmd').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(btn.dataset.cmd || '');
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = 'Copy';
+          }, 1300);
+        });
+      });
+    }
+
+    async function detectHardware() {
+      let renderer = '';
+      try {
+        const canvas = document.createElement('canvas');
+        const gl = (canvas.getContext('webgl2') || canvas.getContext('webgl')) as WebGLRenderingContext | null;
+        if (gl) {
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          if (ext) renderer = String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '');
+        }
+      } catch {}
+
+      if (!renderer && 'gpu' in navigator) {
+        try {
+          const adapter = await (navigator as any).gpu.requestAdapter();
+          const info = adapter?.info || (adapter?.requestAdapterInfo ? await adapter.requestAdapterInfo() : null);
+          if (info) renderer = [info.vendor, info.architecture, info.description].filter(Boolean).join(' ');
+        } catch {}
+      }
+
+      const memHint = (navigator as any).deviceMemory as number | undefined;
+      if (memHint && memHint >= 16) {
+        selRam.value = memHint >= 64 ? '64' : memHint >= 32 ? '32' : '16';
+      }
+
+      const lower = renderer.toLowerCase();
+      const matched = gpus.find((g: any) =>
+        (g.matchTokens || []).some((tok: string) => lower.includes(tok.toLowerCase()))
+      );
+
+      if (matched) {
+        selGpu.value = matched.slug;
+        detectStatus.textContent = `Detected: ${renderer} -> matched profile ${matched.name} (${matched.vramGb}GB VRAM).`;
+      } else if (renderer) {
+        detectStatus.textContent = `Browser reported "${renderer}". Pick the closest GPU profile below to simulate exact VRAM.`;
+      } else {
+        detectStatus.textContent = 'Browser masked GPU renderer string for privacy — select your GPU manually below.';
+      }
+      render();
+    }
+
+    document.getElementById('btn-detect-gpu')?.addEventListener('click', detectHardware);
+    [selGpu, selRam, selQuant, selCtx].forEach((el) => el.addEventListener('change', render));
+    searchInput?.addEventListener('input', render);
+
+    document.querySelectorAll<HTMLButtonElement>('#cat-pills .pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#cat-pills .pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCat = pill.dataset.cat || 'all';
+        render();
+      });
+    });
+
+    render();
+  }
+</script>

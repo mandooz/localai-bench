@@ -1,0 +1,112 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ALL_CLOUD_GPUS, ALL_GPUS } from '@/lib/bench-engine';
+---
+
+<BaseLayout
+  title="Buy Local GPU vs Rent Cloud GPU — Break-Even Payback Calculator"
+  description="Calculate the exact break-even month when buying a local GPU (RTX 4090, 5090, Mac Studio) becomes cheaper than renting RunPod or Vast.ai cloud GPUs."
+  canonicalPath="/cloud-compare"
+>
+  <section class="hero">
+    <span class="hero-badge">FinOps Hardware Payback Simulator</span>
+    <h1>Buy Local GPU vs Rent Cloud GPU</h1>
+    <p>
+      Enter your real daily GPU hours and local electricity rate to find the exact break-even point between owning
+      local hardware and renting on-demand cloud GPUs.
+    </p>
+  </section>
+
+  <section
+    class="panel"
+    id="payback-root"
+    data-gpus={JSON.stringify(ALL_GPUS)}
+    data-clouds={JSON.stringify(ALL_CLOUD_GPUS)}
+  >
+    <div class="controls-grid" style="margin-bottom:1.25rem;">
+      <div class="field">
+        <label for="pb-gpu">Local GPU to Buy</label>
+        <select id="pb-gpu" class="select">
+          {ALL_GPUS.map((g) => (
+            <option value={g.slug} selected={g.slug === 'rtx-4090-24gb'}>
+              {g.name} (${g.streetPriceUsd})
+            </option>
+          ))}
+        </select>
+      </div>
+      <div class="field">
+        <label for="pb-cloud">Cloud GPU Equivalent</label>
+        <select id="pb-cloud" class="select">
+          {ALL_CLOUD_GPUS.map((c) => (
+            <option value={c.slug} selected={c.slug === 'cloud-rtx-4090-24gb'}>
+              {c.name} (${c.vastHourlyUsd}–${c.runpodHourlyUsd}/hr)
+            </option>
+          ))}
+        </select>
+      </div>
+      <div class="field">
+        <label for="pb-hours">Active AI Hours / Day</label>
+        <input id="pb-hours" type="number" class="input" value="3" min="0.5" max="24" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="pb-kwh">Electricity Rate ($ / kWh)</label>
+        <input id="pb-kwh" type="number" class="input" value="0.16" min="0.02" max="0.8" step="0.01" />
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Local Electricity / Month</div>
+        <div class="kpi-val" id="pb-elec">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cloud Cost / Month (Spot / On-Demand)</div>
+        <div class="kpi-val" id="pb-cloud-mo">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hardware Break-Even Month</div>
+        <div class="kpi-val" id="pb-be">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">24-Month Net Savings (Local vs On-Demand)</div>
+        <div class="kpi-val" id="pb-save">—</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const root = document.getElementById('payback-root');
+    if (root) {
+      const gpus = JSON.parse(root.dataset.gpus || '[]');
+      const clouds = JSON.parse(root.dataset.clouds || '[]');
+      const selGpu = document.getElementById('pb-gpu') as HTMLSelectElement;
+      const selCloud = document.getElementById('pb-cloud') as HTMLSelectElement;
+      const inHours = document.getElementById('pb-hours') as HTMLInputElement;
+      const inKwh = document.getElementById('pb-kwh') as HTMLInputElement;
+
+      function calc() {
+        const g = gpus.find((x: any) => x.slug === selGpu.value) || gpus[0];
+        const c = clouds.find((x: any) => x.slug === selCloud.value) || clouds[0];
+        const hrsDay = Math.max(0.2, Number(inHours.value || 3));
+        const kwh = Math.max(0.01, Number(inKwh.value || 0.16));
+        const hrsMonth = hrsDay * 30;
+        const elecMonth = ((g.tdpWatts * 0.78) / 1000) * hrsMonth * kwh;
+        const cloudSpotMo = c.vastHourlyUsd * hrsMonth;
+        const cloudOnDemandMo = c.runpodHourlyUsd * hrsMonth;
+        const monthlyGain = cloudOnDemandMo - elecMonth;
+        const breakEvenMo = monthlyGain > 0 ? g.streetPriceUsd / monthlyGain : Infinity;
+        const net24 = (cloudOnDemandMo - elecMonth) * 24 - g.streetPriceUsd;
+
+        document.getElementById('pb-elec')!.textContent = `$${elecMonth.toFixed(1)}/mo`;
+        document.getElementById('pb-cloud-mo')!.textContent = `$${Math.round(cloudSpotMo)} – $${Math.round(cloudOnDemandMo)}`;
+        document.getElementById('pb-be')!.textContent = Number.isFinite(breakEvenMo)
+          ? `${breakEvenMo.toFixed(1)} months`
+          : 'Cloud is cheaper';
+        document.getElementById('pb-save')!.textContent = `${net24 >= 0 ? '+' : '-'}$${Math.abs(Math.round(net24)).toLocaleString('en-US')}`;
+      }
+
+      [selGpu, selCloud, inHours, inKwh].forEach((el) => el.addEventListener('input', calc));
+      calc();
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/config/site';
+---
+
+<BaseLayout title="Contact" description="Contact LocalAI Bench for GPU or model additions." canonicalPath="/contact">
+  <section class="hero">
+    <h1>Contact</h1>
+    <p>Request a new open-weights model or GPU profile.</p>
+  </section>
+  <section class="panel">
+    <p>Reach the maintainers at <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>.</p>
+  </section>
+</BaseLayout>

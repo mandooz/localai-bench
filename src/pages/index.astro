@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HardwareBenchApp from '@/components/HardwareBenchApp.astro';
+import { SITE_CONFIG } from '@/config/site';
+import { ALL_GPUS, ALL_MODELS } from '@/lib/bench-engine';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: SITE_CONFIG.name,
+  url: SITE_CONFIG.url,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  description: SITE_CONFIG.description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout
+  title="LocalAI Bench — Auto GPU Detector, VRAM Calculator & Local-vs-Cloud AI Simulator"
+  description={SITE_CONFIG.description}
+  canonicalPath="/"
+  jsonLd={webAppSchema}
+>
+  <section class="hero">
+    <span class="hero-badge">Live WebGL/WebGPU Hardware Simulator · Updated Daily from HuggingFace</span>
+    <h1>Can Your GPU Run Local AI Models?</h1>
+    <p>
+      Auto-detect your GPU inside your browser to simulate exact VRAM usage, KV-cache footprint, tokens/sec,
+      optimal quantization, tailored Ollama / llama.cpp commands, and Cloud GPU break-even costs.
+    </p>
+  </section>
+
+  <HardwareBenchApp initialGpuSlug="rtx-3070-8gb" />
+
+  <section class="panel" id="gpus">
+    <h2 style="margin-top:0;">Popular Local AI GPUs &amp; Apple Silicon Guides</h2>
+    <p style="color:var(--text-muted); margin-top:0;">
+      Click any GPU below to see every LLM, coding, image, and video model it can run locally.
+    </p>
+    <div class="card-grid">
+      {ALL_GPUS.map((g) => (
+        <a href={`/gpu/${g.slug}`} class="card-link">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <strong>{g.name}</strong>
+            <span class="badge badge-smooth">{g.vramGb} GB</span>
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin:0.35rem 0;">
+            {g.bandwidthGbs} GB/s · {g.fp16Tflops} TFLOPS · {g.tdpWatts}W
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">{g.notes}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="panel" id="models">
+    <h2 style="margin-top:0;">Tracked Open-Weights AI Models ({ALL_MODELS.length})</h2>
+    <div class="card-grid">
+      {ALL_MODELS.map((m) => (
+        <a href={`/model/${m.slug}`} class="card-link">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <strong>{m.name}</strong>
+            <span class="badge badge-blazing">{m.paramsB}B</span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin:0.3rem 0;">
+            {m.family} · {m.category.toUpperCase()} · {m.license}
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">{m.summary}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

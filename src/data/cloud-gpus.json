@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "cloud-rtx-4090-24gb",
+    "name": "Cloud RTX 4090 (24GB)",
+    "vramGb": 24,
+    "bandwidthGbs": 1008,
+    "runpodHourlyUsd": 0.69,
+    "vastHourlyUsd": 0.42
+  },
+  {
+    "slug": "cloud-l40s-48gb",
+    "name": "Cloud L40S / A6000 (48GB)",
+    "vramGb": 48,
+    "bandwidthGbs": 864,
+    "runpodHourlyUsd": 1.14,
+    "vastHourlyUsd": 0.78
+  },
+  {
+    "slug": "cloud-a100-80gb",
+    "name": "Cloud A100 SXM (80GB)",
+    "vramGb": 80,
+    "bandwidthGbs": 2039,
+    "runpodHourlyUsd": 1.89,
+    "vastHourlyUsd": 1.35
+  },
+  {
+    "slug": "cloud-h100-80gb",
+    "name": "Cloud H100 SXM (80GB)",
+    "vramGb": 80,
+    "bandwidthGbs": 3350,
+    "runpodHourlyUsd": 2.99,
+    "vastHourlyUsd": 2.15
+  },
+  {
+    "slug": "cloud-8x-h100-640gb",
+    "name": "8x H100 Cluster (640GB)",
+    "vramGb": 640,
+    "bandwidthGbs": 26800,
+    "runpodHourlyUsd": 23.92,
+    "vastHourlyUsd": 16.90
+  }
+]

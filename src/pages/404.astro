@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Page Not Found" description="Requested page was not found." canonicalPath="/404" noindex={true}>
+  <section class="panel" style="max-width:560px; margin:3rem auto; text-align:center;">
+    <h1>404</h1>
+    <p style="color:var(--text-muted);">That GPU or model benchmark page could not be found.</p>
+    <a href="/" class="btn btn-primary">Back to Auto GPU Bench</a>
+  </section>
+</BaseLayout>
