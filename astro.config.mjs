@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 import cloudflare from "@astrojs/cloudflare";
 
-const SITE_URL = process.env.SITE_URL || 'https://localaibench.com';
+const SITE_URL = process.env.SITE_URL || 'https://bench.world360hub.com';
 
 export default defineConfig({
   site: SITE_URL,

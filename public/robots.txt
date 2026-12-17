@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /*?q=
 
-Sitemap: https://localaibench.com/sitemap-index.xml
+Sitemap: https://bench.world360hub.com/sitemap-index.xml

@@ -22,5 +22,11 @@
   "assets": {
     "binding": "ASSETS",
     "directory": "dist"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "bench.world360hub.com",
+      "custom_domain": true
+    }
+  ]
 }
