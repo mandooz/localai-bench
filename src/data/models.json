@@ -12,11 +12,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 147456,
     "license": "Apache-2.0",
-    "downloads": 5206068,
+    "downloads": 5022161,
     "likes": 1580,
     "summary": "Hybrid thinking + fast chat model with strong multilingual and tool-calling capabilities in an 8GB VRAM footprint.",
     "bestFor": "Everyday local assistant, Arabic/English chat, and fast agent tool calling on 8GB GPUs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "qwen3-30b-a3b",
@@ -31,11 +31,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 98304,
     "license": "Apache-2.0",
-    "downloads": 1004519,
+    "downloads": 985200,
     "likes": 982,
     "summary": "Sparse Mixture-of-Experts model with 30.5B total weights but only 3.3B active per token — giving 70B-class quality at 3B token speeds.",
     "bestFor": "Ultra-fast local coding and reasoning on 24GB GPUs or 32GB+ Apple Silicon Macs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "llama-3-3-70b",
@@ -50,11 +50,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 327680,
     "license": "Llama 3.3 Community",
-    "downloads": 361059,
-    "likes": 3208,
+    "downloads": 358558,
+    "likes": 3209,
     "summary": "Flagship dense 70B open-weights LLM delivering frontier writing, summarization, and multi-turn reliability.",
     "bestFor": "Dual 3090 (48GB), Mac M3/M4 Max 64GB+, or RunPod A100/H100 production hosting.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "llama-3-1-8b",
@@ -69,11 +69,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 131072,
     "license": "Llama 3.1 Community",
-    "downloads": 3532234,
-    "likes": 8457,
+    "downloads": 3481563,
+    "likes": 8463,
     "summary": "Battle-tested 8B workhorse supported by virtually every inference engine with 128K context window.",
     "bestFor": "Fast RAG pipelines, privacy-first chat, and 8GB gaming GPUs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "llama-3-2-3b",
@@ -88,11 +88,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 114688,
     "license": "Llama 3.2 Community",
-    "downloads": 564073,
-    "likes": 3240,
+    "downloads": 558336,
+    "likes": 3244,
     "summary": "Lightweight edge-ready model that runs at 100+ tokens/sec on modest laptops and older GPUs.",
     "bestFor": "Instant autocomplete, classification, and low-RAM laptops.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "deepseek-r1-qwen-7b",
@@ -107,11 +107,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 57344,
     "license": "MIT",
-    "downloads": 268066,
+    "downloads": 262841,
     "likes": 936,
     "summary": "Chain-of-thought reasoning distilled from DeepSeek-R1 into a fast 7.6B footprint under MIT license.",
     "bestFor": "Math, logic verification, and step-by-step reasoning on 8GB GPUs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "deepseek-r1-qwen-14b",
@@ -126,11 +126,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 196608,
     "license": "MIT",
-    "downloads": 50890,
-    "likes": 724,
+    "downloads": 49526,
+    "likes": 725,
     "summary": "Major jump in multi-step math and STEM reasoning over 7B while still fitting cleanly in 12GB–16GB VRAM.",
     "bestFor": "RTX 3060 12GB, RTX 4070 12GB, and RTX 4060 Ti 16GB owners.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "deepseek-r1-qwen-32b",
@@ -145,11 +145,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 262144,
     "license": "MIT",
-    "downloads": 766457,
+    "downloads": 776385,
     "likes": 1657,
     "summary": "Widely regarded as the best single-24GB-GPU reasoning model, rivaling closed models on coding and math benchmarks.",
     "bestFor": "RTX 3090 / 4090 / 5090 / RX 7900 XTX / Mac 32GB+ systems.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "deepseek-r1-llama-70b",
@@ -164,11 +164,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 327680,
     "license": "MIT",
-    "downloads": 14806,
+    "downloads": 14501,
     "likes": 814,
     "summary": "Heavyweight 70B reasoning specialist combining DeepSeek-R1 trajectories with Llama 3.3 base weights.",
     "bestFor": "48GB+ multi-GPU rigs, Mac 64GB+ Studios, and dedicated cloud pods.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "qwen2-5-coder-7b",
@@ -183,11 +183,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 57344,
     "license": "Apache-2.0",
-    "downloads": 1074235,
-    "likes": 878,
+    "downloads": 1034054,
+    "likes": 879,
     "summary": "Blazing fast local IDE copilot trained on 5.5T code tokens with fill-in-the-middle (FIM) support.",
     "bestFor": "VS Code / Continue.dev tab autocomplete on 8GB GPUs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "qwen2-5-coder-32b",
@@ -202,11 +202,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 262144,
     "license": "Apache-2.0",
-    "downloads": 417367,
+    "downloads": 417631,
     "likes": 2223,
     "summary": "Gold-standard local coding powerhouse capable of multi-file refactors, SQL generation, and debugging offline.",
     "bestFor": "24GB–32GB GPUs (RTX 3090/4090/5090) replacing paid coding subscriptions.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "qwen2-5-14b",
@@ -221,11 +221,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 196608,
     "license": "Apache-2.0",
-    "downloads": 307780,
+    "downloads": 296645,
     "likes": 376,
     "summary": "Versatile 14.8B generalist with strong structured JSON extraction, Arabic/multilingual fluency, and 128K context.",
     "bestFor": "12GB–16GB GPUs needing higher accuracy than 8B models.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "qwen2-5-72b",
@@ -240,11 +240,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 327680,
     "license": "Qwen License",
-    "downloads": 154752,
-    "likes": 1053,
+    "downloads": 151517,
+    "likes": 1054,
     "summary": "High-capacity 72.7B multilingual model excelling at complex document analysis and long-form generation.",
     "bestFor": "Workstations with 48GB–96GB VRAM or A100/H100 cloud GPUs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "gemma-3-4b",
@@ -259,11 +259,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 110592,
     "license": "Gemma Terms",
-    "downloads": 885238,
-    "likes": 1788,
+    "downloads": 833542,
+    "likes": 1789,
     "summary": "Compact multimodal vision+text model from Google supporting 140+ languages and 128K context on minimal VRAM.",
     "bestFor": "Image understanding and fast offline chat on 6GB–8GB GPUs and 16GB Macs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "gemma-3-12b",
@@ -278,11 +278,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 163840,
     "license": "Gemma Terms",
-    "downloads": 265733,
-    "likes": 963,
+    "downloads": 257519,
+    "likes": 965,
     "summary": "Sweet-spot multimodal model delivering crisp writing quality and visual analysis on 12GB–16GB cards.",
     "bestFor": "RTX 3060 12GB, RTX 4070 12GB, RTX 5070 12GB, and Mac M4 16GB.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "gemma-3-27b",
@@ -297,11 +297,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 245760,
     "license": "Gemma Terms",
-    "downloads": 241162,
+    "downloads": 248254,
     "likes": 2093,
     "summary": "Google's flagship single-GPU multimodal powerhouse — fits cleanly inside 24GB VRAM with strong vision & prose.",
     "bestFor": "RTX 3090, RTX 4090, RTX 5090, and Mac M2/M4 Pro 32GB+.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "mistral-small-3-24b",
@@ -316,11 +316,11 @@
     "maxContext": 32768,
     "kvBytesPerToken": 163840,
     "license": "Apache-2.0",
-    "downloads": 77048,
+    "downloads": 74825,
     "likes": 969,
     "summary": "Low-latency Apache-2.0 24B model engineered specifically to hit maximum speed on 16GB–24GB GPUs.",
     "bestFor": "Fast enterprise function calling, European languages, and 16GB–24GB GPUs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "phi-4-14b",
@@ -335,11 +335,11 @@
     "maxContext": 16384,
     "kvBytesPerToken": 163840,
     "license": "MIT",
-    "downloads": 258958,
-    "likes": 2338,
+    "downloads": 262373,
+    "likes": 2341,
     "summary": "High-density synthetic-data trained 14.7B model punching well above its weight on STEM, SQL, and logic.",
     "bestFor": "12GB–16GB VRAM GPUs wanting crisp concise answers without verbose CoT overhead.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "flux-1-dev",
@@ -354,11 +354,11 @@
     "maxContext": 2048,
     "kvBytesPerToken": 0,
     "license": "FLUX Non-Commercial",
-    "downloads": 290796,
-    "likes": 16301,
+    "downloads": 287349,
+    "likes": 16310,
     "summary": "Industry-standard photorealistic open-weights image generator with crisp text rendering and prompt adherence.",
     "bestFor": "ComfyUI / Forge image generation — uses Q4/FP8 GGUF on 8GB–16GB GPUs or BF16 on 24GB+.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "flux-1-schnell",
@@ -373,11 +373,11 @@
     "maxContext": 2048,
     "kvBytesPerToken": 0,
     "license": "Apache-2.0",
-    "downloads": 282616,
-    "likes": 7157,
+    "downloads": 279000,
+    "likes": 7173,
     "summary": "Apache-2.0 commercially usable 4-step distilled FLUX model delivering fast high-res imagery locally.",
     "bestFor": "Rapid commercial drafts, thumbnails, and batch generation on 8GB–24GB GPUs.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "sdxl-base-1-0",
@@ -392,11 +392,11 @@
     "maxContext": 1536,
     "kvBytesPerToken": 0,
     "license": "OpenRAIL++",
-    "downloads": 4782796,
-    "likes": 8476,
+    "downloads": 4801830,
+    "likes": 8480,
     "summary": "Mature 3.5B diffusion backbone with the largest ecosystem of LoRAs, ControlNets, and IP-Adapters.",
     "bestFor": "Ultra-fast local generation even on 8GB GPUs like RTX 3070 & RTX 4060.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "wan-2-2-14b-video",
@@ -411,11 +411,11 @@
     "maxContext": 161,
     "kvBytesPerToken": 0,
     "license": "Apache-2.0",
-    "downloads": 9868,
-    "likes": 1020,
+    "downloads": 9895,
+    "likes": 1024,
     "summary": "Open-weights cinematic video generation model supporting text-to-video and image-to-video with GGUF/int8 offload.",
     "bestFor": "24GB–32GB GPUs (or 8GB–16GB GPUs using WanGP block-swap / quantization offload).",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "deepseek-v3-671b",
@@ -430,11 +430,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 70272,
     "license": "MIT",
-    "downloads": 1091904,
-    "likes": 4093,
+    "downloads": 1081625,
+    "likes": 4095,
     "summary": "Frontier 671B Mixture-of-Experts model (37B active) showcasing why multi-GPU servers or Cloud H100 clusters exist.",
     "bestFor": "Enterprise multi-H100 cloud clusters or comparing local vs cloud API economics.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "codestral-22b",
@@ -449,11 +449,11 @@
     "maxContext": 32768,
     "kvBytesPerToken": 184320,
     "license": "MNPL",
-    "downloads": 4002,
+    "downloads": 4009,
     "likes": 1354,
     "summary": "Purpose-built 22B code completion and repository editing model fluent in 80+ programming languages.",
     "bestFor": "16GB–24GB GPUs running private local code assistants.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "qwen4-35b-a3b-strata",
@@ -468,11 +468,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 327680,
     "license": "APACHE-2.0",
-    "downloads": 2404886,
-    "likes": 1262,
+    "downloads": 2467910,
+    "likes": 1270,
     "summary": "Trending 35B open-weights llm model by strata-engine, auto-discovered from HuggingFace Hub with 2,134,126 monthly downloads.",
     "bestFor": "Local llm inference on 48GB+ VRAM GPUs or Apple Silicon.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
@@ -487,11 +487,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 327680,
     "license": "Open Weights",
-    "downloads": 128333,
-    "likes": 463,
+    "downloads": 132862,
+    "likes": 466,
     "summary": "Trending 35B open-weights llm model by shinmegamiboson, auto-discovered from HuggingFace Hub with 114,200 monthly downloads.",
     "bestFor": "Local llm inference on 48GB+ VRAM GPUs or Apple Silicon.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "minicpm5-15b-a2-5b",
@@ -506,11 +506,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 210000,
     "license": "APACHE-2.0",
-    "downloads": 93759,
-    "likes": 1436,
+    "downloads": 102431,
+    "likes": 1405,
     "summary": "Trending 15B open-weights llm model by openbmb, auto-discovered from HuggingFace Hub with 84,916 monthly downloads.",
     "bestFor": "Local llm inference on 12GB–16GB VRAM GPUs or Apple Silicon.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "lfm3-1-7b",
@@ -525,11 +525,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 65536,
     "license": "OTHER",
-    "downloads": 146483,
-    "likes": 1486,
+    "downloads": 141743,
+    "likes": 1494,
     "summary": "Trending 1.7B open-weights llm model by LiquidAI, auto-discovered from HuggingFace Hub with 152,032 monthly downloads.",
     "bestFor": "Local llm inference on 8GB–12GB VRAM GPUs or Apple Silicon.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "nanbeige4-3-3b",
@@ -544,11 +544,11 @@
     "maxContext": 131072,
     "kvBytesPerToken": 65536,
     "license": "APACHE-2.0",
-    "downloads": 21113,
-    "likes": 1715,
+    "downloads": 22115,
+    "likes": 1731,
     "summary": "Trending 4.2B open-weights llm model by Nanbeige, auto-discovered from HuggingFace Hub with 21,113 monthly downloads.",
     "bestFor": "Local llm inference on 8GB–12GB VRAM GPUs or Apple Silicon.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   },
   {
     "slug": "cellgemma-e4b",
@@ -563,10 +563,10 @@
     "maxContext": 131072,
     "kvBytesPerToken": 107800,
     "license": "APACHE-2.0",
-    "downloads": 32112,
-    "likes": 999,
+    "downloads": 32612,
+    "likes": 975,
     "summary": "Trending 7.7B open-weights llm model by google, auto-discovered from HuggingFace Hub with 32,112 monthly downloads.",
     "bestFor": "Local llm inference on 8GB–12GB VRAM GPUs or Apple Silicon.",
-    "lastSyncedAt": "2026-12-19T12:38:21.141Z"
+    "lastSyncedAt": "2026-12-20T12:44:39.508Z"
   }
 ]
